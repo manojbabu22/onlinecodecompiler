@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Online HTML Code Compiler</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0; padding: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+  header {
+    background: #007acc;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+  }
+  #editor-container {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 60px);
+    border: 1px solid black;
+  }
+  textarea {
+    width: 50%;
+    font-family: monospace;
+    font-size: 1rem;
+    padding: 10px;
+    border: none;
+    outline: none;
+    resize: none;
+        border-right: 1px solid black;
+
+  }
+  iframe {
+    width: 50%;
+    border: none;
+    
+  }
+</style>
+</head>
+<body>
+<header>
+<h1>Online HTML Code Compiler</h1>
+</header>
+
+<div id="editor-container">
+  <textarea id="code" placeholder="Write HTML, CSS, and JavaScript here..."></textarea>
+  <iframe id="preview"></iframe>
+</div>
+
+<script>
+  const codeArea = document.getElementById('code');
+  const previewFrame = document.getElementById('preview');
+
+  codeArea.addEventListener('input', () => {
+    const code = codeArea.value;
+    const preview = previewFrame.contentDocument || previewFrame.contentWindow.document;
+    preview.open();
+    preview.write(code);
+    preview.close();
+  });
+
+  // Optional: preload example code
+  codeArea.value = "<!DOCTYPE html>\n<html>\n<head>\n<style>\nbody { font-family: Arial; color: #333; }\nh1 { color: #007acc; }\n</style>\n</head>\n<body>\n<h1>Hello World!</h1>\n<p>Type your HTML, CSS and JS code here and see the live preview.</p>\n</body>\n</html>";
+  codeArea.dispatchEvent(new Event('input'));
+</script>
+</body>
+</html>
